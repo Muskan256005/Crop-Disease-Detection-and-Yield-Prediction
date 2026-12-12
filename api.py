@@ -199,7 +199,23 @@ def health():
         }
     }
 
+@app.get("/debug/models", tags=["Health"])
+def debug_models():
+    model_dir = "/app/models/saved"
+    disease_file = os.path.join(model_dir, "disease_model.pth")
 
+    return {
+        "directory_exists": os.path.isdir(model_dir),
+        "disease_model_exists": os.path.isfile(disease_file),
+        "disease_model_size": (
+            os.path.getsize(disease_file)
+            if os.path.isfile(disease_file) else 0
+        ),
+        "files": (
+            os.listdir(model_dir)
+            if os.path.isdir(model_dir) else []
+        )
+    }
 @app.get("/classes", tags=["Disease"])
 def list_disease_classes():
     """Return all disease classes the model can predict."""
