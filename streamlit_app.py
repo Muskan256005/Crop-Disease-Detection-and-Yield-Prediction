@@ -92,7 +92,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-API_BASE = os.getenv("CROPAI_API", "http://localhost:8000")
+API_BASE = "https://cropai-api-2288.onrender.com"
 
 CROPS   = ["Rice","Wheat","Maize","Cotton","Sugarcane","Soybean","Potato","Tomato","Groundnut","Bajra"]
 SEASONS = ["Kharif", "Rabi", "Zaid", "Whole Year"]
