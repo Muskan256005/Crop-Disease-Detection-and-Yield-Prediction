@@ -365,7 +365,9 @@ class DiseasePredictor:
         backbone         = checkpoint.get("backbone", BACKBONE)
 
         self.model = CropDiseaseModel(
-            num_classes=self.num_classes, backbone=backbone
+           num_classes=self.num_classes,
+           backbone=backbone,
+           pretrained=False
         ).to(DEVICE)
         self.model.load_state_dict(checkpoint["model_state_dict"])
         self.model.eval()
